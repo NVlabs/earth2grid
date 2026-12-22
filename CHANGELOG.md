@@ -6,6 +6,11 @@ New features
 - add padding routines for the E3SM cubed sphere grid. See `earth2grid.cubedsphere.e3sm`.
 - healpix: add `earth2grid.healpix.get_ring_info`
 
+Bug fixes
+- healpix: `Grid.ang2pix` in RING order (the default) crashed the process on CUDA tensors. RING
+  numbering now runs in torch on any device, and the C++ `healpix_bare` functions raise on CUDA
+  tensors instead of crashing.
+
 ## 2025.11.1
 
 New features:
